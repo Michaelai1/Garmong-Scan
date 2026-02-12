@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARMONG Construction | Field App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- View 1: Login Screen -->
+    <div id="loginView" class="view">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="login-card">
+            <img src="Logo.png" alt="Garmong Logo" class="logo">
+            <div class="login-title">GARMONG | Fleet</div>
+            <div class="form-group">
+                <input type="password" id="loginCode" placeholder="Enter Access Code (1234)">
+            </div>
+            <button class="btn btn-primary" onclick="attemptLogin()">Login</button>
+            <p style="margin-top: 20px; font-size: 11px; color: var(--text-muted); opacity: 0.7; text-align: center;">
+                If found, please call 317-000-0000
+            </p>
+        </div>
+    </div>
+
+    <!-- View 2: Hub Menu -->
+    <div id="hubView" class="view hidden">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="logo-header">
+            <img src="Logo.png" alt="Garmong Logo" class="logo">
+        </div>
+        <div class="header-bar">Asset T-104 | Ford F-150</div>
+        <div class="button-grid">
+            <div class="hub-btn" onclick="navTo('dailyLogView')">
+                <div class="hub-icon">📋</div>
+                <div class="hub-text">Daily Log</div>
+            </div>
+            <div class="hub-btn" onclick="navTo('serviceView')">
+                <div class="hub-icon">🔧</div>
+                <div class="hub-text">Service Request</div>
+            </div>
+            <div class="hub-btn" onclick="navTo('transportView')">
+                <div class="hub-icon">🚚</div>
+                <div class="hub-text">Transport Request</div>
+            </div>
+            <div class="hub-btn" onclick="navTo('inspectionView')">
+                <div class="hub-icon">✅</div>
+                <div class="hub-text">Inspection</div>
+            </div>
+            <div class="hub-btn disabled">
+                <div class="hub-icon">📍</div>
+                <div class="hub-text">Check In / Check Out</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 3: Daily Log -->
+    <div id="dailyLogView" class="view hidden">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="header-bar">Daily Log</div>
+        <div class="form-container">
+            <div class="form-group">
+                <label>Operator Name</label>
+                <input type="text" id="dl_name" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Assignment Status</label>
+                <div class="toggle-group">
+                    <button type="button" class="toggle-btn" onclick="setToggle(this, 'dl_status', 'IN')">Checking IN</button>
+                    <button type="button" class="toggle-btn" onclick="setToggle(this, 'dl_status', 'OUT')">Checking OUT</button>
+                </div>
+                <input type="hidden" id="dl_status">
+            </div>
+            <div class="form-group">
+                <label>Mileage</label>
+                <input type="number" id="dl_mileage" placeholder="e.g. 100">
+            </div>
+            <div class="form-group">
+                <label>Hours Operated</label>
+                <input type="number" id="dl_hours" placeholder="e.g. 8.5">
+            </div>
+            <div class="form-group">
+                <label>Work Performed</label>
+                <textarea id="dl_work" placeholder="Describe tasks..." rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Photos</label>
+                <div class="photo-dropzone" onclick="document.getElementById('dl_photos').click()">
+                    <div class="photo-icon">📷</div>
+                    <div class="photo-label">Tap to Attach Photos</div>
+                    <input type="file" id="dl_photos" multiple accept="image/*">
+                </div>
+            </div>
+        </div>
+        <div class="sticky-buttons">
+            <button class="btn btn-success" onclick="submitDailyLog()">Submit Log</button>
+            <button class="btn btn-secondary" onclick="navTo('hubView')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- View 4: Service Request -->
+    <div id="serviceView" class="view hidden">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="header-bar">Report Breakdown</div>
+        <div class="form-container">
+            <div class="form-group">
+                <label>Asset Number</label>
+                <input type="text" value="T-104">
+            </div>
+            <div class="form-group">
+                <label>Priority</label>
+                <div class="priority-grid">
+                    <div class="p-tile bg-red" onclick="setPriority(this, 'Critical')">Critical</div>
+                    <div class="p-tile bg-orange" onclick="setPriority(this, 'High')">High</div>
+                    <div class="p-tile bg-yellow" onclick="setPriority(this, 'Medium')">Medium</div>
+                    <div class="p-tile bg-blue" onclick="setPriority(this, 'Low')">Low</div>
+                </div>
+                <input type="hidden" id="sv_priority">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="sv_desc" placeholder="What is wrong?" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Photos</label>
+                <div class="photo-dropzone" onclick="document.getElementById('sv_photos').click()">
+                    <div class="photo-icon">📷</div>
+                    <div class="photo-label">Tap to Attach Photos</div>
+                    <input type="file" id="sv_photos" multiple accept="image/*">
+                </div>
+            </div>
+        </div>
+        <div class="sticky-buttons">
+            <button class="btn btn-success" onclick="submitService()">Submit Ticket</button>
+            <button class="btn btn-secondary" onclick="navTo('hubView')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- View 5: Transport Request -->
+    <div id="transportView" class="view hidden">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="header-bar">Request Transport</div>
+        <div class="form-container">
+            <div class="form-group">
+                <label>Equipment / Material</label>
+                <input type="text" id="tr_equip">
+            </div>
+            <div class="form-group">
+                <label>From (Pickup)</label>
+                <input type="text" id="tr_from" placeholder="📍 Location">
+            </div>
+            <div class="form-group">
+                <label>To (Dropoff)</label>
+                <input type="text" id="tr_to" placeholder="📍 Location">
+            </div>
+            <div class="form-group">
+                <label>Date Needed</label>
+                <input type="date" id="tr_date">
+            </div>
+            <div class="form-group">
+                <label>Description / Notes</label>
+                <textarea id="tr_notes" placeholder="Any special instructions for transport..." rows="4"></textarea>
+            </div>
+        </div>
+        <div class="sticky-buttons">
+            <button class="btn btn-success" onclick="submitTransport()">Request Move</button>
+            <button class="btn btn-secondary" onclick="navTo('hubView')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- View 6: Inspection -->
+    <div id="inspectionView" class="view hidden">
+        <div class="top-banner">📱 QR SCAN MODE | ASSET T-104</div>
+        <div class="header-bar">Inspection Checklist</div>
+        <div class="form-container">
+            <div class="form-group">
+                <label>Equipment Type</label>
+                <select id="in_type">
+                    <option value="">Select...</option>
+                    <option>Skid Steer</option>
+                    <option>Excavator</option>
+                    <option>Forklift</option>
+                </select>
+            </div>
+            
+            <div id="checklistItems">
+                <div class="check-row">
+                    <span class="check-label">Engine Oil</span>
+                    <div class="check-btns">
+                        <button type="button" class="c-btn pass" onclick="checkItem(this)">Pass</button>
+                        <button type="button" class="c-btn fail" onclick="checkItem(this)">Fail</button>
+                    </div>
+                </div>
+                <div class="check-row">
+                    <span class="check-label">Hydraulics</span>
+                    <div class="check-btns">
+                        <button type="button" class="c-btn pass" onclick="checkItem(this)">Pass</button>
+                        <button type="button" class="c-btn fail" onclick="checkItem(this)">Fail</button>
+                    </div>
+                </div>
+                <div class="check-row">
+                    <span class="check-label">Tires/Tracks</span>
+                    <div class="check-btns">
+                        <button type="button" class="c-btn pass" onclick="checkItem(this)">Pass</button>
+                        <button type="button" class="c-btn fail" onclick="checkItem(this)">Fail</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky-buttons">
+            <button class="btn btn-success" onclick="submitInspection()">Submit Inspection</button>
+            <button class="btn btn-secondary" onclick="navTo('hubView')">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Helper
+        function navTo(viewId) {
+            document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // 1. LOGIN
+        function attemptLogin() {
+            const code = document.getElementById('loginCode').value;
+            if (code === '1234') {
+                navTo('hubView');
+            } else {
+                alert('Wrong Access Code (Try 1234)');
+            }
+        }
+
+        // 2. DAILY LOG SUBMIT
+        function setToggle(btn, inputId, val) {
+            // Clear siblings
+            const siblings = btn.parentElement.querySelectorAll('.toggle-btn');
+            siblings.forEach(b => b.classList.remove('selected'));
+            // Set active
+            btn.classList.add('selected');
+            document.getElementById(inputId).value = val;
+        }
+
+        function submitDailyLog() {
+            // Explicit Manual Validation
+            const name = document.getElementById('dl_name').value;
+            const status = document.getElementById('dl_status').value;
+            const mileage = document.getElementById('dl_mileage').value;
+
+            if (!name) return alert('Error: Please enter Operator Name');
+            if (!status) return alert('Error: Please select Checking IN or OUT');
+            if (!mileage) return alert('Error: Please enter Current Mileage');
+
+            // Success
+            alert('Daily Log Saved!');
+            document.getElementById('dl_name').value = ''; 
+            document.getElementById('dl_mileage').value = '';
+            document.getElementById('dl_hours').value = '';
+            document.getElementById('dl_work').value = '';
+            document.getElementById('dl_status').value = '';
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('selected'));
+            navTo('hubView');
+        }
+
+        // 3. SERVICE SUBMIT
+        function setPriority(tile, val) {
+            const tiles = tile.parentElement.querySelectorAll('.p-tile');
+            tiles.forEach(t => t.classList.remove('selected'));
+            tile.classList.add('selected');
+            document.getElementById('sv_priority').value = val;
+        }
+
+        function submitService() {
+            const prio = document.getElementById('sv_priority').value;
+            const desc = document.getElementById('sv_desc').value;
+
+            if (!prio) return alert('Error: Please select a Priority Level');
+            if (!desc) return alert('Error: Please enter a description');
+
+            alert('Service Ticket #' + Math.floor(Math.random() * 1000) + ' Created!');
+            document.getElementById('sv_desc').value = '';
+            document.getElementById('sv_priority').value = '';
+            document.querySelectorAll('.p-tile').forEach(t => t.classList.remove('selected'));
+            navTo('hubView');
+        }
+
+        // 4. TRANSPORT SUBMIT
+        function submitTransport() {
+            const from = document.getElementById('tr_from').value;
+            const to = document.getElementById('tr_to').value;
+
+            if (!from || !to) return alert('Error: Please enter To and From locations');
+
+            alert('Transport Request Sent to Dispatch!');
+            document.getElementById('tr_from').value = '';
+            document.getElementById('tr_to').value = '';
+            document.getElementById('tr_equip').value = '';
+            document.getElementById('tr_date').value = '';
+            document.getElementById('tr_notes').value = '';
+            navTo('hubView');
+        }
+
+        // 5. INSPECTION SUBMIT
+        function checkItem(btn) {
+            // Toggle selection logic for Pass/Fail buttons
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.c-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function submitInspection() {
+            const type = document.getElementById('in_type').value;
+            if (!type) return alert('Error: Please select Equipment Type');
+            
+            alert('Inspection Checklist Saved!');
+            document.getElementById('in_type').value = '';
+            document.querySelectorAll('.c-btn').forEach(b => b.classList.remove('selected'));
+            navTo('hubView');
+        }
+
+    </script>
+</body>
+</html>
